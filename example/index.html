@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <video id="video" width="640" height="360" controls></video>
+
+    <select id="source">
+      <option>Select video type</option>
+      <option value="https://media.w3.org/2010/05/sintel/trailer.mp4">
+        MP4
+      </option>
+      <option
+        value="https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths-hls/hls.m3u8"
+      >
+        HLS
+      </option>
+      <option
+        value="https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd"
+      >
+        DASH
+      </option>
+    </select>
+
+    <script src="//cdn.jsdelivr.net/npm/hls.js@1"></script>
+    <script src="https://cdn.dashjs.org/latest/modern/umd/dash.all.min.js"></script>
+
+    <script type="module">
+      import { Player } from '/src/Player.ts';
+      const video = document.getElementById('video');
+      const select = document.getElementById('source');
+
+      const player = new Player(video);
+
+      select.addEventListener('change', () => {
+        if (select.value) {
+          player.load(select.value);
+        }
+      });
+    </script>
+  </body>
+</html>
